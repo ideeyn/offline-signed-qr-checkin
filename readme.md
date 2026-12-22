@@ -2,7 +2,7 @@
 
 Users checking into basements or thick-walled buildings often hit weak/random mobile signal right at the front-desk. 
 
-The previous vendor-work is combination of two troubles. So you have `site's static-QR` (which is trivial to defeat by sharing or forging) and the `user need to scan` that with their phones (while signal might be dead). It has the worst combination possible, optimized for invalid users instead of the valid one --I will explain this in next section.
+The previous vendor-work is combination of two troubles. So you have `site's static-QR` (which is trivial to defeat by sharing or forging) and the `user need to scan` that with their phones (while signal might be dead). It ends up making valid check-ins harder while leaving off-site replays easy --I will explain this in next section.
 
 The connectivity issue is only on the user side, while frontdesk already have a guaranteed internet through LAN cable.
 
@@ -16,11 +16,11 @@ The connectivity issue is only on the user side, while frontdesk already have a 
 
 ### what was breaking
 
-As said before, vendor's work combines 2 troubles at once. It's surprisingly the `worst combination possible` in our case --you could just make the site's QR rotate for example, or make the user to have online rotating QR, or whatever you do, that could narrow the trouble into 1 instead of 2-side troubles.
+As said before, vendor's work combines 2 troubles at once. It's a `worst combination` in our case --you could just make the site's QR rotate for example, or make the user to have online rotating QR, or whatever you do, that could narrow the trouble into 1 instead of 2-side troubles.
 
 **Valid users have high failure rate** during scan -- estimated up to ~30% from front-desk reports (you'd expect this to happen at least once for every 4-10 visits) due to internet connection randomness. Andd when the site has `2k` visitors, you guess what kind of mess in the front-desk and how much queue-time increase then. This, could affect site's retention, and draining site's income in advance.
 
-**Invalid users have high success rate** which is funny, means the previous vendor work is `optimized for invalid users` instead of the valid one. Since the site-QR is static for the whole year, all you need is just to know the QR payload and then re-forge it using online QR-generator tools, or just simply take a photo of it (frontdesk won't notice it, they will think you're just doing regular scan), and voila. you can now do the `checkin from everywhere outside the site`. It was happening, some got caught and others just go with it (and no way we know systematically). All you might notice is, compared to the recorded checkin, you might go to the site and wonder why likely the site has less crowd compared to what you'd expect? Or, the frontdesk report that a checkin happened while nobody in queue --if the frontdesk wills to report, you know, peoples would avoid any trouble especially if no system enforces it.
+**Invalid users have high success rate**, meaning the previous vendor work accidentally `favors invalid users` over the valid one. Since the site-QR is static for the whole year, all you need is just to know the QR payload and then re-forge it using online QR-generator tools, or just simply take a photo of it (frontdesk won't notice it, they will think you're just doing regular scan), and voila. you can now do the `checkin from everywhere outside the site`. There was no systematic way to detect or prevent it. All you might notice is, compared to the recorded checkin, you might go to the site and wonder why likely the site has less crowd compared to what you'd expect? Or, the frontdesk report that a checkin happened while nobody in queue --if the frontdesk wills to report, you know, peoples would avoid any trouble especially if no system enforces it.
 
 To illustrate the asymmetry behind `high success rate` vs `high failure rate`: if `600/2k valid users` hit signal drops, that's `30% failure`. Meanwhile, `50/50 invalid users` outside our thick-walled sites have zero signal constraints and full access to the static-QR -- effectively `~100% success`.
 
